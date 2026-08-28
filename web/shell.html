@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#080d16">
+  <title>Courtside Challenge</title>
+  <style>
+    *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d16;color:#fff;font-family:Arial,sans-serif}
+    main{height:100%;display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+    canvas{display:block;max-width:100vw;max-height:100vh;width:auto;height:auto;aspect-ratio:16/9;background:#080d16;touch-action:none}
+    #loading{position:fixed;inset:0;display:grid;place-items:center;background:#080d16;z-index:5;font-size:18px;letter-spacing:2px;color:#f4b43e}
+    #share{position:fixed;right:14px;bottom:14px;z-index:4;border:0;border-radius:999px;padding:12px 18px;background:#e04e1d;color:white;font-weight:700;box-shadow:0 6px 24px #0008}
+    dialog{border:1px solid #ffffff33;border-radius:18px;background:#111927;color:#fff;text-align:center;padding:24px;box-shadow:0 18px 70px #000c}
+    dialog::backdrop{background:#000b} #qr{width:240px;height:240px;background:#fff;padding:8px;border-radius:10px}
+    .url{max-width:280px;overflow-wrap:anywhere;color:#b9c3d2;font-size:13px}.close{margin-top:14px;padding:9px 18px;border:0;border-radius:9px;background:#303b4d;color:#fff}
+  </style>
+</head>
+<body>
+  <div id="loading">LOADING COURTSIDE...</div>
+  <main><canvas id="canvas" width="1280" height="720" oncontextmenu="event.preventDefault()"></canvas></main>
+  <button id="share">SHARE / QR</button>
+  <dialog id="shareBox"><h2>Play on iPhone</h2><img id="qr" alt="QR code"><p>Scan with the iPhone Camera, then open in Safari.</p><p class="url" id="url"></p><button class="close">Close</button></dialog>
+  <script>
+    const cleanUrl=location.href.split('#')[0].split('?')[0];
+    const box=document.getElementById('shareBox');
+    document.getElementById('url').textContent=cleanUrl;
+    document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=480x480&data='+encodeURIComponent(cleanUrl);
+    document.getElementById('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Courtside Challenge',text:'Play this basketball game',url:cleanUrl});return}catch(e){}}box.showModal()};
+    document.querySelector('.close').onclick=()=>box.close();
+    var Module={canvas:document.getElementById('canvas'),onRuntimeInitialized(){document.getElementById('loading').remove()},printErr:console.error};
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>

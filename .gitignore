@@ -1,0 +1,8 @@
+/.tools/
+/build/
+/build-web/
+/site/
+/dist/
+/basketball_save.txt
+*.user
+*.log
