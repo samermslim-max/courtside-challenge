@@ -551,6 +551,8 @@ int main() {
     SetMasterVolume(game.volume);
     activeGame=&game;
 #if defined(PLATFORM_WEB)
+    // Public Safari build opens directly into gameplay with no title-screen click.
+    newGame(game);
     emscripten_set_main_loop(gameFrame,0,1);
 #else
     while(!WindowShouldClose()) {
